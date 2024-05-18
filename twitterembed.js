@@ -56,13 +56,24 @@ setInterval(function timer() {
   
   // shared function to get valid link from string
   function getvxTweetLink (text) {
+    
     const link = text.match(/^http.*\/\d+/)[0]
+    const isTwitter = text.match("twitter.com")
     if (!link) {
       return link
     }
-    const splitLink = link.split('//')
-    // let embed = browser.storage.managed.get('embed');
-    return `${splitLink[0]}//vx${splitLink[1]}`
+
+    if (isTwitter)
+      {
+        const splitLink = link.split('//')
+        return `${splitLink[0]}//vx${splitLink[1]}`
+      }
+      else {
+        const splitLink = link.split('x.com')
+        return `${splitLink[0]}vxtwitter.com${splitLink[1]}`
+      }
+
+    
   }
   
   // keyboard shortcut for the current page :o
