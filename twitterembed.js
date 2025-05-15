@@ -58,22 +58,21 @@ setInterval(function timer() {
   function getvxTweetLink (text) {
     
     const link = text.match(/^http.*\/\d+/)[0]
-    const isTwitter = text.match("twitter.com")
+    
     if (!link) {
       return link
     }
-
-    if (isTwitter)
-      {
-        const splitLink = link.split('//')
-        return `${splitLink[0]}//vx${splitLink[1]}`
-      }
-      else {
-        const splitLink = link.split('x.com')
-        return `${splitLink[0]}vxtwitter.com${splitLink[1]}`
-      }
-
     
+    const splitLink = link.split('x.com')
+    if (link.search("photo"))
+    {
+      const tempLink = `${splitLink[0]}vxtwitter.com${splitLink[1]}`
+      const outputLink = tempLink.split('photo')
+      return `${outputLink[0]}`
+    }
+    else{
+      return `${splitLink[0]}vxtwitter.com${splitLink[1]}`
+    }
   }
   
   // keyboard shortcut for the current page :o
