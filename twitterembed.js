@@ -1,3 +1,24 @@
+
+
+//Load the custom embedLink, if there is any
+function onGot(item) {
+  //Declared as var to ensure global scope
+  if (item.embedLink) {
+    embedVar = item.embedLink
+  }
+}
+function onError(error) {
+  console.log(`Error: ${error}`)
+}
+
+//Declaring browser as var for chrome compatibility
+var browser = browser || chrome
+//Declaring default value just in case
+var embedVar = "vxtwitter"
+const getting = browser.storage.sync.get("embedLink")
+getting.then(onGot, onError)
+
+
 // run a loop for all the infinite scrolling
 setInterval(function timer() {
     const possibleTweets = document.querySelectorAll('article[data-testid="tweet"], div[aria-labelledby="modal-header"]')
@@ -62,17 +83,10 @@ setInterval(function timer() {
     if (!link) {
       return link
     }
-    
-    const splitLink = link.split('x.com')
-    if (link.search("photo"))
-    {
-      const tempLink = `${splitLink[0]}vxtwitter.com${splitLink[1]}`
-      const outputLink = tempLink.split('photo')
-      return `${outputLink[0]}`
-    }
-    else{
-      return `${splitLink[0]}vxtwitter.com${splitLink[1]}`
-    }
+    //URLs appended with 'photo' dont show all photos in tweet when embedding, this line prunes them.
+    const tempLink = link.split('/photo')[0]
+    const splitLink = tempLink.split('x.com')
+    return `${splitLink[0]}${embedVar}.com${splitLink[1]}`
   }
   
   // keyboard shortcut for the current page :o

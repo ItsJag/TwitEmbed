@@ -1,0 +1,55 @@
+body {
+    background-color: black;
+    min-width: 200px;
+}
+
+
+#logo {
+    display: block;
+    margin:auto;
+    width: 50px;
+}
+
+#formLabel {
+    font-family: 'Roboto', sans-serif;
+    display: block;
+    margin: auto;
+    text-align: center;
+    color: #EFF3F4;
+    font-weight: bold;
+    font-size: medium;
+}
+
+input {
+    background-color: black;
+    border-color: #2F3336;
+    font-family: 'Roboto';
+    color: #EFF3F4;
+    width: 50%;
+    border-radius: 5%;
+}
+
+button {
+    background-color: #EFF3F4;
+    color: black;
+    border-radius: 25%;
+    box-shadow: none;
+    font-family: 'Roboto', sans-serif;
+}
+
+#formDiv {
+    display: block;
+    margin:auto;
+    text-align: center;
+    width: 80%;
+    padding: 2%;
+}
+
+#disclaimer {
+    font-family: 'Roboto', sans-serif;
+    color: #EFF3F4;
+    font-size: x-small;
+    font-weight: lighter;
+    margin: auto;
+    text-align: center;
+}
