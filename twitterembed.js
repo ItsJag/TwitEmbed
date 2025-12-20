@@ -1,25 +1,8 @@
-
-
-//Load the custom embedLink, if there is any
-function onGot(item) {
-  //Declared as var to ensure global scope
-  if (item.embedLink) {
-    embedVar = item.embedLink
-  }
-}
-function onError(error) {
-  console.log(`Error: ${error}`)
-}
-
 //Declaring browser as var for chrome compatibility
 var browser = browser || chrome
-//Declaring default value just in case
-var embedVar = "vxtwitter"
-const getting = browser.storage.sync.get("embedLink")
-getting.then(onGot, onError)
-
 
 // run a loop for all the infinite scrolling
+
 setInterval(function timer() {
     const possibleTweets = document.querySelectorAll('article[data-testid="tweet"], div[aria-labelledby="modal-header"]')
   
@@ -30,7 +13,7 @@ setInterval(function timer() {
       }
       // get the tweet link
       const link = [...tweet.querySelectorAll('a[href*="status"]')].map(function mapLinks(a) {
-        return getvxTweetLink(a.href)
+        return a.href
       }).filter(function getNumberLink (link) {
         return !!link
       })[0]
@@ -40,8 +23,9 @@ setInterval(function timer() {
       shareLink.addEventListener('click', createHandleShareClick(link), true)
       // console.debug("event listener added to " + link)
     })
-  }, 1000)
-  
+  }, 100);
+
+
   function createHandleShareClick (link) {
 
     function handleClick(event) {
@@ -65,28 +49,31 @@ setInterval(function timer() {
     }
   }
 
+
   
   // shared clipboard function
   async function writeToClipboard (text) {
     try {
-      await navigator.clipboard.writeText(text)
+      const link = await getvxTweetLink(text);
+      await navigator.clipboard.writeText(link);
     } catch (e) {
       // ignore error
+      console.error(e);
     }
   }
   
   // shared function to get valid link from string
-  function getvxTweetLink (text) {
-    
+  async function getvxTweetLink (text) {
+    var stored_embed = await browser.storage.sync.get("embedLink")
     const link = text.match(/^http.*\/\d+/)[0]
-    
+
     if (!link) {
       return link
     }
     //URLs appended with 'photo' dont show all photos in tweet when embedding, this line prunes them.
-    const tempLink = link.split('/photo')[0]
-    const splitLink = tempLink.split('x.com')
-    return `${splitLink[0]}${embedVar}.com${splitLink[1]}`
+    const trimLink = link.split('/photo')[0]
+    const splitLink = trimLink.split('x.com')
+    return `${splitLink[0]}${stored_embed.embedLink}.com${splitLink[1]}`
   }
   
   // keyboard shortcut for the current page :o
@@ -98,8 +85,7 @@ setInterval(function timer() {
     const isSelecting = window.getSelection().toString() !== ''
     if (!isSelecting && isCtrlOrCmd && isC) {
       // write current url, if valid, to clipboard
-      const link = getvxTweetLink(window.location.href)
-      writeToClipboard(link)
+      writeToClipboard(window.location.href)
     }
   }
   
