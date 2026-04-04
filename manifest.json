@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "version": "1.7",
+  "version": "1.8",
   "description": "Minimal extension that allows you to share embedded versions of tweets directly from your browser.",
   "name": "TwitEmbed",
   "icons": {
@@ -35,7 +35,10 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "{daf60720-ff10-4584-a7b7-49ec1b8e34c0}"
+      "id": "{daf60720-ff10-4584-a7b7-49ec1b8e34c0}",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   }
 }
