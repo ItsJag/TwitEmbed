@@ -28,8 +28,8 @@ const observer = new MutationObserver((mutations) => {
   });
   //Runs per-mutation, possibly could be improved.
   if (document.URL.includes("/video/") || document.URL.includes("/photo/")) {
-    //Would love a less messy way of selecting share buttons when media is fullscreen
-    const mediaBar = document.querySelector('div[class="css-175oi2r r-1kihuf0 r-13qz1uu"]');
+
+    const mediaBar = document.querySelector('div[aria-label*="likes"]');
 
     if (mediaBar != null && !twtSet.has(mediaBar)) { 
       twtURL = document.URL.split(/\/photo\/|\/video\//)[0];
