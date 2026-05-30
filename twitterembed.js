@@ -48,12 +48,17 @@ const observer = new MutationObserver((mutations) => {
     //Likely needs to be replaced, waiting a few ms instead of waiting for associated event may be inefficient despite this is only called when clicking
     setTimeout(() => {
       //Find cleaner way of selecting these if possible
-      const menuItem = document.querySelector('div[role="menuitem"]');
+      const menuItem = document.querySelectorAll('div[role="menuitem"]');
       if (menuItem === null) return null;
-      const menuText = menuItem.querySelector('span');
-      menuText.textContent = 'Copy Embed';
-      menuItem.addEventListener('click', () => handleClick(link), false);
-    },1);
+      for (const button of menuItem) {
+        const menuText = button.querySelector('span');
+        if (menuText.textContent == "Copy link"){
+          menuText.textContent = 'Copy Embed';
+          button.addEventListener('click', () => handleClick(link), false);
+          break;
+        }
+    }
+  },1);
              
 
     function handleClick(link) {
