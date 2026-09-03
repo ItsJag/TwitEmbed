@@ -11,9 +11,11 @@ async function tryAddButton(ShareBtn, twtURL){
   let bool = await browser.storage.sync.get("showButtons");
   if (bool.showButtons) {
     const linkBtn = createLinkButton();
+    setTimeout(() => {
     ShareBtn.parentElement.parentElement.insertAdjacentElement('beforebegin', linkBtn);
     linkBtn.addEventListener('click', () => handleClick(twtURL), false);
-    linkBtn.addEventListener('click', () => showToast("Embedded Link Copied"));
+    linkBtn.addEventListener('click', () => showToast("Embedded Link Copied"));}, 50);
+   
   }
 }
 
