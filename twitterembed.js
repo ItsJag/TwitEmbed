@@ -1,12 +1,11 @@
 //Declaring browser as var for chrome compatibility
 var browser = browser || chrome
 
-
-
 //WeakSet to store references to tweets that have been processed already.
 //Search complexity is O(1) and is garbage collected, so will suffice to keep track of tweets. 
 const twtSet = new WeakSet();
 
+//This is called async due to it needing to grab a stored value at runtime, and a short delay to let the tweet load in, preventing misplaced buttons.
 async function tryAddButton(ShareBtn, twtURL){
   let bool = await browser.storage.sync.get("showButtons");
   if (bool.showButtons) {
@@ -145,6 +144,7 @@ const observer = new MutationObserver((mutations) => {
     }
   }
 
+  // I needed a little bit of visual feedback, found an extension by Akuma no Tsubasa that has a Toast that looks the same as twitter's.
   function showToast(message) {
     const oldToast = document.getElementById('copilot-custom-toast');
     if (oldToast) oldToast.remove();
