@@ -1,47 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <style>
-            @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-        </style>
-        <link rel="stylesheet" href="options.css">
-    </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embed Extension Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <img id="logo" src="../icons/border-128-white.png" alt="Extension Logo">
 
-    <body>
-        <img src="../icons/border-128-white.png" id="logo">
+  <form id="formDiv">
+    <div class="field-group">
+      <label id="formLabel" for="embedLink">Embed Domain</label>
+      <input 
+    type="text" 
+    id="embedLink" 
+    name="embedLink" 
+    list="embedDomains" 
+    placeholder="vxtwitter"
+    autocomplete="off"
+  >
+  <datalist id="embedDomains">
+    <option value="vxtwitter">
+    <option value="fxtwitter">
+    <option value="fixupx">
+    <option value="fixvx">
+  </datalist>
+    </div>
 
-        <br></ber>
-        <form>
-            <label id="formLabel">Embed Domain:</label>
-            <div id="formDiv">
-                <input type="text" id="embedLink" name="embedLink" list="embedList"/>
-                <datalist id="embedList" name="embedLink">
-                    <option>vxtwitter</option>
-                    <option>fxtwitter</option>
-                    <option>fixupx</option>
-                    <option>fixvx</option>
-                </datalist>
-                <div align-items="center" display="flex" align-items="center" gap="8px">
-                    <label for="LinkButton" id="LinkButtonLabel">
-                        Quick-Share Button
-                        <input type="checkbox" id="LinkButton" name="LinkButton" value="true">
-                        
-                    </label>
-                    
-                </div>
-                <button type="submit">Save</button>
-            </div>
-        </form>
-
+    <div class="option-row">
+      <label for="LinkButton">Quick-Share Button</label>
+      <input type="checkbox" id="LinkButton" name="showButtons">
+    </div>
 
 
+    <button type="submit">Save</button>
 
+    <p id="alert" role="status">Changes Saved.</p>
+    <p id="version"></p>
+  </form>
 
-        <p id="alert" >Changes Saved.</p>
-
-        <p id="version">1.11.0</p>
-
-        <script src="options.js"></script>
-    </body>
+  <script src="options.js"></script>
+</body>
 </html>

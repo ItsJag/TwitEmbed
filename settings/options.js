@@ -1,29 +1,54 @@
-async function saveOptions(e) {
-    e.preventDefault();
-    await browser.storage.sync.set({
-        embedLink: document.querySelector("#embedLink").value,
-        showButtons: document.querySelector("#LinkButton").checked
+var browser = browser || chrome;
 
-    });
-    document.getElementById("alert").style.visibility = 'visible';
-    setTimeout(() => {
-        document.getElementById("alert").style.visibility = 'hidden';
-    }, 2000);
-    
+const elements = {
+  form: document.querySelector("form"),
+  embedLink: document.querySelector("#embedLink"),
+  showButtons: document.querySelector("#LinkButton"),
+  alert: document.getElementById("alert")
+};
+
+let alertTimeout;
+
+function showSavedMessage() {
+  elements.alert.style.visibility = "visible";
+  clearTimeout(alertTimeout);
+  alertTimeout = setTimeout(() => {
+    elements.alert.style.visibility = "hidden";
+  }, 2000);
+}
+
+async function saveOptions(e) {
+  if (e) e.preventDefault();
+
+  // Clean input: lowercase, trim spaces, and strip protocol or ".com" if typed
+  const cleanDomain = elements.embedLink.value
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .replace(/\.com\/?$/, "") || "vxtwitter";
+
+  elements.embedLink.value = cleanDomain;
+
+  await browser.storage.sync.set({
+    embedLink: cleanDomain,
+    showButtons: elements.showButtons.checked,
+  });
+  showSavedMessage();
 }
 
 async function restoreOptions() {
-    try {
-        document.getElementById("alert").style.visibility = 'hidden';
-        let embedResult = await browser.storage.sync.get("embedLink");
-        document.querySelector("#embedLink").value = embedResult.embedLink || "vxtwitter";
-        let buttonResult = await browser.storage.sync.get("showButtons");
-        document.querySelector("#LinkButton").checked = buttonResult.showButtons || false;
-    } catch (error) {
-        console.error(error);
-    }
+  try {
+    elements.alert.style.visibility = "hidden";
+    const res = await browser.storage.sync.get(["embedLink", "showButtons"]);
+    elements.embedLink.value = res.embedLink || "vxtwitter";
+    elements.showButtons.checked = Boolean(res.showButtons);
+    document.getElementById("version").textContent = `v${browser.runtime.getManifest().version}`;
+  } catch (error) {
+    console.error("Failed to restore options:", error);
+  }
 }
-//Declaring browser as var for chrome compatibility
-var browser = browser || chrome;
+
 document.addEventListener("DOMContentLoaded", restoreOptions);
-document.querySelector("form").addEventListener("submit", saveOptions);
+elements.form.addEventListener("submit", saveOptions);
+// Optional: Auto-save whenever any input changes
+elements.form.addEventListener("change", saveOptions);

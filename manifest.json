@@ -1,9 +1,11 @@
 {
   "manifest_version": 3,
-  "version": "1.11.0",
-  "description": "Minimal extension that allows you to share embedded versions of tweets directly from your browser.",
   "name": "TwitEmbed",
+  "version": "1.12.0",
+  "description": "Minimal extension that allows you to share embedded versions of tweets directly from your browser.",
   "icons": {
+    "16": "icons/border-48.png",
+    "32": "icons/border-48.png",
     "48": "icons/border-48.png",
     "96": "icons/border-96.png",
     "128": "icons/border-128.png"
@@ -15,21 +17,24 @@
       ],
       "js": [
         "twitterembed.js"
-      ]
+      ],
+      "run_at": "document_idle"
     }
   ],
-
   "action": {
-    "default_popup": "settings/options.html"
+    "default_title": "TwitEmbed Options",
+    "default_popup": "settings/options.html",
+    "default_icon": {
+      "16": "icons/border-48.png",
+      "32": "icons/border-48.png",
+      "48": "icons/border-48.png"
+    }
   },
-
   "options_ui": {
     "page": "settings/options.html"
   },
-
   "permissions": [
-    "storage",
-    "clipboardWrite"
+    "storage"
   ],
   "host_permissions": [
     "*://*.x.com/*"
@@ -37,6 +42,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "{daf60720-ff10-4584-a7b7-49ec1b8e34c0}",
+      "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
